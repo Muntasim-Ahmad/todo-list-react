@@ -1,40 +1,123 @@
-import React, { useEffect, useState } from 'react';
+import { useState } from 'react';
 import "./App.css";
 import { BiPlus } from 'react-icons/bi';
+import { MdDelete } from 'react-icons/md';
 
 const App = () => {
+    const [newTask, setNewTask] = useState('');
+    const [myTasks, setMyTasks] = useState([
+        { id: 1, taskTitle: 'Complete TypeScript practice', isComplete: true },
+        { id: 2, taskTitle: 'Complete JavaScript practice', isComplete: false },
+    ]);
 
-
-    const [newTask, setNewTask] = useState("");
-
-    const [myTasks, setMyTasks] = useState(["Today's Tasks", "Complete javeScript practice"])
-
+    const completedTasks = myTasks.filter((task) => task.isComplete).length;
+    const progress = myTasks.length ? Math.round((completedTasks / myTasks.length) * 100) : 0;
 
     const addTask = () => {
-        if (newTask == "") {
-            alert("please add task text")
-        }
-        setMyTasks([...myTasks, newTask])
-        setNewTask("")
-    }
+        const taskTitle = newTask.trim();
+        if (!taskTitle) return;
+
+        setMyTasks((tasks) => [
+            ...tasks,
+            { id: Date.now(), taskTitle, isComplete: false },
+        ]);
+        setNewTask('');
+    };
+
+    const deleteTask = (taskId) => {
+        setMyTasks((tasks) => tasks.filter((task) => task.id !== taskId));
+    };
+
+    const toggleTask = (taskId) => {
+        setMyTasks((tasks) =>
+            tasks.map((task) =>
+                task.id === taskId
+                    ? { ...task, isComplete: !task.isComplete }
+                    : task
+            )
+        );
+    };
 
     return (
-        <div className='wrapper'>
-            <h1> My Tasks.</h1>
-            <div>Stay organized, get things done</div>
-            <div style={{ display: "flex", flexDirection: "row" }}>
-                <input value={newTask} onChange={(e) => setNewTask(e.target.value)} placeholder='Add a new Task' />
-                <BiPlus size={24} style={{ cursor: "pointer" }} onClick={addTask} />
-            </div>
-            {myTasks.map((task, index) => {
-                return (
-                    <div key={index}>
-                        {task}
+        <main className="app-shell">
+            <section className="task-panel" aria-label="Task manager">
+                <header className="panel-header">
+                    <div>
+                        <p className="eyebrow">Today</p>
+                        <h1>My Tasks</h1>
                     </div>
-                );
-            })}
-        </div>
-    )
+                    <div className="task-count" aria-label={`${completedTasks} of ${myTasks.length} tasks completed`}>
+                        <strong>{completedTasks}</strong>
+                        <span>/ {myTasks.length}</span>
+                    </div>
+                </header>
+
+                <div className="progress-section">
+                    <div className="progress-copy">
+                        <span>Daily progress</span>
+                        <strong>{progress}%</strong>
+                    </div>
+                    <div className="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow={progress}>
+                        <span style={{ width: `${progress}%` }} />
+                    </div>
+                </div>
+
+                <form
+                    className="task-form"
+                    onSubmit={(event) => {
+                        event.preventDefault();
+                        addTask();
+                    }}
+                >
+                    <label className="sr-only" htmlFor="new-task">Add a new task</label>
+                    <input
+                        id="new-task"
+                        value={newTask}
+                        onChange={(event) => setNewTask(event.target.value)}
+                        placeholder="What needs to be done?"
+                        autoComplete="off"
+                    />
+                    <button type="submit" aria-label="Add task" disabled={!newTask.trim()}>
+                        <BiPlus size={22} />
+                    </button>
+                </form>
+
+                <div className="task-list">
+                    {myTasks.length === 0 ? (
+                        <div className="empty-state">
+                            <span>✓</span>
+                            <p>All clear! Add a task to get started.</p>
+                        </div>
+                    ) : (
+                        myTasks.map((task) => (
+                            <div className={`task-item${task.isComplete ? ' completed' : ''}`} key={task.id}>
+                                <label className="check-control">
+                                    <input
+                                        type="checkbox"
+                                        checked={task.isComplete}
+                                        onChange={() => toggleTask(task.id)}
+                                        aria-label={`Mark ${task.taskTitle} as ${task.isComplete ? 'incomplete' : 'complete'}`}
+                                    />
+                                    <span className="custom-check" aria-hidden="true" />
+                                </label>
+
+                                <span className="task-title">{task.taskTitle}</span>
+
+                                <button
+                                    className="delete-button"
+                                    type="button"
+                                    onClick={() => deleteTask(task.id)}
+                                    aria-label={`Delete ${task.taskTitle}`}
+                                >
+                                    <MdDelete size={19} />
+                                </button>
+                            </div>
+                        ))
+                    )}
+                </div>
+            </section>
+        </main>
+    );
 }
 
 export default App;
