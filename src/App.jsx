@@ -1,11 +1,12 @@
-import { useState } from 'react';
+// import { useEffect, useState } from 'react';
+import React from "react";
 import "./App.css";
 import { BiPlus } from 'react-icons/bi';
 import { MdDelete } from 'react-icons/md';
 
 const App = () => {
-    const [newTask, setNewTask] = useState('');
-    const [myTasks, setMyTasks] = useState([
+    const [newTask, setNewTask] = React.useState('');
+    const [myTasks, setMyTasks] = React.useState([
         { id: 1, taskTitle: 'Complete TypeScript practice', isComplete: true },
         { id: 2, taskTitle: 'Complete JavaScript practice', isComplete: false },
     ]);
@@ -38,8 +39,46 @@ const App = () => {
         );
     };
 
+    const printHello = () => {
+        console.log("hello")
+    }
+
+    // console.log("hello")
+
+
+
+    //[] dependecy array
+
+
+    const [myName, setMyName] = React.useState("Muntasim");
+
+    React.useEffect(() => { printHello() }, [myTasks, newTask])
+
+
+
+    // React.useEffect(() => {
+    //     setTimeout(() => {
+    //         setMyName("Ahmad")
+    //     }, 2000);
+    // }, [])
+
+
+
+    React.useEffect(() => {
+        const interval = setInterval(() => {
+            setMyName((p) =>
+                p === "Muntasim" ? "Ahmad" : "Muntasim"
+            );
+        }, 1000);
+
+        return () => clearInterval(interval);
+    }, []);
+
+
     return (
         <main className="app-shell">
+
+            <div>{myName}</div>
             <section className="task-panel" aria-label="Task manager">
                 <header className="panel-header">
                     <div>
