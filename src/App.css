@@ -214,12 +214,12 @@
     transition: all 160ms ease;
 }
 
-.check-control input:checked + .custom-check {
+.check-control input:checked+.custom-check {
     border-color: var(--accent);
     background: var(--accent);
 }
 
-.check-control input:checked + .custom-check::after {
+.check-control input:checked+.custom-check::after {
     content: '';
     width: 9px;
     height: 5px;
@@ -229,7 +229,7 @@
     transform: rotate(-45deg);
 }
 
-.check-control input:focus-visible + .custom-check {
+.check-control input:focus-visible+.custom-check {
     box-shadow: 0 0 0 4px rgba(90, 126, 112, 0.12);
 }
 
@@ -330,4 +330,16 @@
     .delete-button {
         opacity: 1;
     }
+}
+
+.button {
+    background-color: green;
+    cursor: pointer;
+    width: 100px;
+    height: 30px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
 }

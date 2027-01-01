@@ -4,6 +4,8 @@ import "./App.css";
 import { BiPlus } from 'react-icons/bi';
 import { MdDelete } from 'react-icons/md';
 
+import Button from "./components/Button";
+
 const App = () => {
     const [newTask, setNewTask] = React.useState('');
     const [myTasks, setMyTasks] = React.useState([
@@ -119,7 +121,28 @@ const App = () => {
                     <button type="submit" aria-label="Add task" disabled={!newTask.trim()}>
                         <BiPlus size={22} />
                     </button>
+
                 </form>
+
+                <div style={{ display: "flex", gap: "10px", flexDirection: "column" }}>
+
+                    <Button title={"click here"}></Button>
+
+                    <Button title={"click me"}></Button>
+
+                    <Button yebewani={() => console.log("3rd clicked")} ></Button>
+                    <Button ></Button>
+                    <Button bg={"red"}></Button>
+                    <Button elementtt={<div>hello</div>} ></Button>
+
+                </div>
+
+
+
+
+
+
+
 
                 <div className="task-list">
                     {myTasks.length === 0 ? (
@@ -155,6 +178,8 @@ const App = () => {
                     )}
                 </div>
             </section>
+
+
         </main>
     );
 }
